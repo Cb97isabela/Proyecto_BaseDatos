@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GameStats Analytics</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/login.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/panels.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div id="cursorGlow" class="cursor-glow" aria-hidden="true"></div>
+
+  <main id="loginView" class="login-view">
+    <div class="login-motion">
+      <div class="scan-line"></div>
+      <div class="pixel-grid"></div>
+    </div>
+
+    <header class="login-menu">
+      <div class="brand-row menu-brand">
+        <div class="brand-mark">GG</div>
+        <div>
+          <strong>GameStats</strong>
+          <span>Videojuegos Analytics</span>
+        </div>
+      </div>
+      <nav>
+        <span>Inicio</span>
+        <span>Métricas</span>
+        <span>Gráficas</span>
+        <span>Reportes</span>
+      </nav>
+    </header>
+
+    <section class="login-shell">
+      <div class="login-showcase">
+        <p class="micro">Proyecto de base de datos</p>
+        <h1>GameStats</h1>
+        <p>
+          Un panel para convertir respuestas gamers en registros, métricas,
+          gráficas y reportes listos para presentar.
+        </p>
+
+        <div class="login-highlights">
+          <article>
+            <strong>01</strong>
+            <span>Registro desde Android</span>
+          </article>
+          <article>
+            <strong>02</strong>
+            <span>Gráficas recomendadas</span>
+          </article>
+          <article>
+            <strong>03</strong>
+            <span>Reportes imprimibles</span>
+          </article>
+        </div>
+
+        <div class="character-carousel" aria-label="Carrusel de personajes">
+          <button class="carousel-btn prev" type="button" id="loginPrev">&lt;</button>
+          <div class="carousel-stage">
+            <img id="loginCharacter" src="assets/kratos.png" alt="Personaje de videojuegos" />
+          </div>
+          <button class="carousel-btn next" type="button" id="loginNext">&gt;</button>
+        </div>
+
+        <div class="showcase-strip">
+          <span>Supabase</span>
+          <span>Android</span>
+          <span>Charts</span>
+          <span>Reportes</span>
+        </div>
+      </div>
+
+      <form class="login-card" id="loginForm">
+        <div class="brand-row">
+          <div class="brand-mark">GG</div>
+          <div>
+            <strong>GameStats Analytics</strong>
+            <span>Acceso privado</span>
+          </div>
+        </div>
+
+        <h2>Iniciar sesión</h2>
+        <p class="login-copy">
+          Usa el mismo usuario que se generó en la app móvil.
+        </p>
+
+        <label>Usuario gamer</label>
+        <input id="emailInput" type="email" placeholder="tu.usuario@videojuegos.com" autocomplete="email" />
+
+        <label>Contraseña</label>
+        <input id="passwordInput" type="password" placeholder="Tu contraseña" autocomplete="current-password" />
+
+        <button id="loginButton" class="primary-btn" type="submit">Entrar al panel</button>
+        <p id="loginMessage" class="message"></p>
+
+        <div class="login-footnote">
+          <span>Base conectada</span>
+          <strong>Supabase Auth</strong>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <main id="appView" class="app-view hidden">
+    <div class="site-alert">
+      <span>Proyecto de base de datos</span>
+      <strong>Android + Supabase + análisis estadístico</strong>
+      <span>Registros privados por usuario</span>
+    </div>
+
+    <aside class="sidebar">
+      <div class="side-brand">
+        <div class="brand-mark small">GG</div>
+        <div>
+          <strong>GameStats</strong>
+          <span>Videojuegos DB</span>
+        </div>
+      </div>
+
+      <nav>
+        <button class="nav-btn active" data-section="home">Inicio</button>
+        <button class="nav-btn" data-section="explore">Exploración</button>
+        <button class="nav-btn" data-section="analytics">Análisis</button>
+        <button class="nav-btn" data-section="charts">Gráficas</button>
+        <button class="nav-btn" data-section="records">Registros</button>
+        <button class="nav-btn" data-section="reports">Reportes</button>
+      </nav>
+
+      <div class="nav-meta">
+        <span>Supabase conectado</span>
+        <strong>Panel interactivo</strong>
+      </div>
+
+      <div class="side-card">
+        <img src="assets/control.png" alt="Control" />
+        <p>Datos conectados desde la app móvil.</p>
+      </div>
+
+      <button id="logoutButton" class="ghost-btn">Cerrar sesión</button>
+    </aside>
+
+    <section class="content">
+      <header class="topbar">
+        <div>
+          <p class="micro">Panel principal</p>
+          <h2 id="sectionTitle">Inicio</h2>
+        </div>
+        <button id="refreshButton" class="primary-btn compact">Actualizar datos</button>
+      </header>
+
+      <section class="data-permission-card">
+        <div>
+          <p class="micro">Privacidad de datos</p>
+          <h3>Elige qué registros analizar</h3>
+          <p id="datasetSummary">
+            Por defecto solo se usan tus registros. Puedes activar la vista grupal con datos de usuarios que aceptaron compartir.
+          </p>
+        </div>
+
+        <div class="scope-actions" aria-label="Modo de datos">
+          <button id="scopeMineButton" class="scope-btn active" type="button">Mis registros</button>
+          <button id="scopeSharedButton" class="scope-btn" type="button">Registros compartidos</button>
+        </div>
+
+        <label class="share-switch">
+          <input id="shareDataToggle" type="checkbox" />
+          <span></span>
+          Compartir mis datos para análisis grupal
+        </label>
+        <p id="shareStatus" class="share-status">Tus registros siguen privados.</p>
+      </section>
+
+      <section id="home" class="page-section active-section">
+        <div class="home-hero">
+          <div class="hero-copy">
+            <p class="micro">Dashboard conectado a Supabase</p>
+            <h1>Radiografía gamer del usuario</h1>
+            <p>
+              Revisa gustos, plataformas, hábitos, gasto mensual y preferencias.
+              Cada sección está pensada para explicar el proyecto como una app real.
+            </p>
+            <div class="hero-actions">
+              <button class="primary-btn compact" data-go="charts">Ver gráficas</button>
+              <button class="outline-btn" data-go="records">Ver registros</button>
+            </div>
+            <div class="hero-ticker">
+              <span>Login</span>
+              <span>Análisis</span>
+              <span>Gráficas</span>
+              <span>Reportes PDF</span>
+            </div>
+          </div>
+
+          <div class="featured-carousel">
+            <div class="feature-card active-feature">
+              <img src="assets/ellie.png" alt="Personaje" />
+              <span>Historia</span>
+              <strong>Preferencias narrativas</strong>
+            </div>
+            <div class="feature-card">
+              <img src="assets/link.png" alt="Personaje" />
+              <span>Aventura</span>
+              <strong>Exploración y mundos</strong>
+            </div>
+            <div class="feature-card">
+              <img src="assets/lara.png" alt="Personaje" />
+              <span>Acción</span>
+              <strong>Plataformas favoritas</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="press-strip">
+          <span>Muestra actual</span>
+          <strong>Datos listos para explorar</strong>
+          <span>Media</span>
+          <span>Moda</span>
+          <span>Desviación estándar</span>
+          <span>Filtros</span>
+        </div>
+
+        <div class="home-showcase">
+          <article class="showcase-panel">
+            <p class="micro">Flujo del proyecto</p>
+            <h3>Del celular al reporte final</h3>
+            <p>
+              La app móvil crea el registro, Supabase lo guarda por usuario y
+              la web lo convierte en métricas, gráficas y reportes para defender.
+            </p>
+          </article>
+          <article>
+            <span>01</span>
+            <strong>Registro gamer</strong>
+            <p>Formulario con respuestas controladas para evitar datos mal escritos.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <strong>Análisis</strong>
+            <p>Promedio, mediana, moda, mínimos, máximos y comparaciones por campo.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <strong>Presentación</strong>
+            <p>Gráficas sugeridas y reportes filtrados listos para imprimir.</p>
+          </article>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><span>Total registros</span><strong id="statTotal">0</strong></article>
+          <article class="stat-card"><span>Edad promedio</span><strong id="statEdad">0</strong></article>
+          <article class="stat-card"><span>Edad inicio prom.</span><strong id="statInicio">0</strong></article>
+          <article class="stat-card"><span>Moda plataforma</span><strong id="statPlataforma">-</strong></article>
+          <article class="stat-card"><span>Género favorito</span><strong id="statGenero">-</strong></article>
+          <article class="stat-card"><span>Gasto frecuente</span><strong id="statGasto">-</strong></article>
+          <article class="stat-card"><span>Juego online</span><strong id="statOnline">-</strong></article>
+          <article class="stat-card"><span>Tipo de jugador</span><strong id="statTipoJugador">-</strong></article>
+        </div>
+
+        <div class="executive-grid">
+          <article class="executive-card">
+            <p class="micro">Resumen ejecutivo</p>
+            <h3>Lectura para presentar</h3>
+            <p id="executiveSummary">Cuando carguen los datos aparecerá una lectura automática del grupo analizado.</p>
+          </article>
+          <article class="ranking-card">
+            <p class="micro">Top videojuegos</p>
+            <h3>Favoritos</h3>
+            <div id="topGamesList" class="ranking-list"></div>
+          </article>
+          <article class="ranking-card">
+            <p class="micro">Plataformas</p>
+            <h3>Ranking</h3>
+            <div id="platformRankingList" class="ranking-list"></div>
+          </article>
+        </div>
+
+        <div class="comparison-strip">
+          <article>
+            <span>Mayor gasto</span>
+            <strong id="quickSpend">-</strong>
+          </article>
+          <article>
+            <span>Mayor experiencia</span>
+            <strong id="quickExperience">-</strong>
+          </article>
+          <article>
+            <span>Mejor oportunidad de gráfica</span>
+            <strong id="quickChartIdea">-</strong>
+          </article>
+        </div>
+
+        <div class="magazine-grid">
+          <article class="wide-story">
+            <img src="assets/athur.png" alt="Personaje" />
+            <div>
+              <p class="micro">Lectura rápida</p>
+              <h3>Datos listos para interpretar</h3>
+              <p>
+                El sistema toma los registros del usuario autenticado y calcula
+                resúmenes útiles para defender el proyecto: promedios, moda,
+                comparaciones y filtros.
+              </p>
+            </div>
+          </article>
+
+          <article class="mini-story">
+            <img src="assets/connor.png" alt="Personaje" />
+            <h3>Sesión activa</h3>
+            <p id="userSummary">Cargando sesión...</p>
+          </article>
+        </div>
+
+        <div class="feature-row">
+          <article>
+            <img src="assets/control.png" alt="Control" />
+            <h3>Registro desde Android</h3>
+            <p>La app móvil captura datos del jugador y los envía a Supabase con su usuario autenticado.</p>
+          </article>
+          <article>
+            <img src="assets/leonkennedy.png" alt="Personaje" />
+            <h3>Exploración visual</h3>
+            <p>La web recomienda gráficas según el campo seleccionado y permite comparar variables.</p>
+          </article>
+          <article>
+            <img src="assets/james.png" alt="Personaje" />
+            <h3>Reportes imprimibles</h3>
+            <p>Los filtros sirven para generar reportes por cualquier campo registrado en la encuesta.</p>
+          </article>
+        </div>
+
+        <div class="gallery-rail" aria-label="Galeria de personajes">
+          <figure><img src="assets/kratos.png" alt="Kratos" /><figcaption>Acción</figcaption></figure>
+          <figure><img src="assets/alice.png" alt="Alice" /><figcaption>Historia</figcaption></figure>
+          <figure><img src="assets/link.png" alt="Link" /><figcaption>Aventura</figcaption></figure>
+          <figure><img src="assets/michael.png" alt="Michael" /><figcaption>Mundo abierto</figcaption></figure>
+          <figure><img src="assets/joel.png" alt="Joel" /><figcaption>Narrativa</figcaption></figure>
+        </div>
+      </section>
+
+      <section id="explore" class="page-section">
+        <div class="panel-card explore-panel">
+          <div class="section-heading">
+            <div>
+              <p class="micro">Exploración de datos</p>
+              <h3>Segmenta la muestra</h3>
+              <p class="section-copy">Filtra el conjunto antes de revisar métricas, gráficas, registros o reportes.</p>
+            </div>
+            <div class="filter-footer compact-filter-status">
+              <strong id="activeFilterCount">0 filtros activos</strong>
+              <button id="clearFiltersButton" class="outline-btn" type="button">Limpiar filtros</button>
+            </div>
+          </div>
+
+          <div class="global-filter-card embedded-filter-card">
+            <div class="global-filter-grid">
+              <label>País
+                <select id="filterPais"><option value="">Todos</option></select>
+              </label>
+              <label>Plataforma
+                <select id="filterPlataforma"><option value="">Todas</option></select>
+              </label>
+              <label>Tipo de jugador
+                <select id="filterTipoJugador"><option value="">Todos</option></select>
+              </label>
+              <label>Gasto mensual
+                <select id="filterGasto"><option value="">Todos</option></select>
+              </label>
+              <label>Edad mínima
+                <input id="filterEdadMin" type="number" min="1" placeholder="Ej. 18" />
+              </label>
+              <label>Edad máxima
+                <input id="filterEdadMax" type="number" min="1" placeholder="Ej. 30" />
+              </label>
+            </div>
+          </div>
+
+          <div class="explore-grid">
+            <article>
+              <span>Lectura del segmento</span>
+              <strong id="exploreSummary">Sin datos cargados</strong>
+            </article>
+            <article>
+              <span>Cobertura del filtro</span>
+              <strong id="exploreCoverage">0%</strong>
+            </article>
+            <article>
+              <span>Mejor siguiente acción</span>
+              <strong id="exploreNextStep">Carga datos para recibir una recomendación.</strong>
+            </article>
+          </div>
+
+          <div class="preset-panel">
+            <div>
+              <p class="micro">Atajos de análisis</p>
+              <h4>Filtros rápidos para presentar</h4>
+            </div>
+            <div class="preset-actions">
+              <button class="preset-btn" type="button" data-preset="young">Jugadores jóvenes</button>
+              <button class="preset-btn" type="button" data-preset="adult">Mayores de 25</button>
+              <button class="preset-btn" type="button" data-preset="highSpend">Alto gasto</button>
+              <button class="preset-btn" type="button" data-preset="pcConsole">PC o consola</button>
+              <button class="preset-btn" type="button" data-preset="clear">Vista completa</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="analytics" class="page-section">
+        <div class="panel-card big-card">
+          <div class="section-heading">
+            <div>
+              <p class="micro">Medidas estadísticas</p>
+              <h3>Análisis cruzado</h3>
+            </div>
+            <div class="controls-row analysis-controls">
+              <label>Campo principal
+                <select id="analysisPrimary"></select>
+              </label>
+              <label>Comparar con
+              <select id="analysisCompare"></select>
+              </label>
+            </div>
+          </div>
+
+          <div class="suggestion-bar">
+            <div>
+              <span>Campo sugerido</span>
+              <strong id="analysisSuggestedField">-</strong>
+            </div>
+            <div>
+              <span>Gráfico recomendado</span>
+              <strong id="analysisSuggestedChart">-</strong>
+            </div>
+            <button id="sendToChartButton" class="primary-btn compact" type="button">Generar gráfica</button>
+          </div>
+
+          <div class="analysis-grid">
+            <article><span id="avgLabel">Promedio</span><strong id="avgValue">0</strong></article>
+            <article><span id="medianLabel">Mediana</span><strong id="medianValue">0</strong></article>
+            <article><span id="modeLabel">Moda</span><strong id="modeValue">0</strong></article>
+            <article><span id="stdLabel">Desv. estándar</span><strong id="stdValue">0</strong></article>
+            <article><span id="minLabel">Mínimo</span><strong id="minValue">0</strong></article>
+            <article><span id="maxLabel">Máximo</span><strong id="maxValue">0</strong></article>
+          </div>
+
+          <div class="compare-box">
+            <h4>Resultado de la comparación</h4>
+            <div id="compareSummary" class="compare-summary"></div>
+          </div>
+        </div>
+
+        <div class="panel-card insight-card">
+          <img src="assets/alice.png" alt="Personaje" />
+          <div>
+            <h3>Interpretación automática</h3>
+            <p id="insightText">Cuando carguen los datos, aquí aparecerá una lectura automática.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="charts" class="page-section">
+        <div class="panel-card chart-panel">
+          <div class="section-heading">
+            <div>
+              <p class="micro">Explorador visual</p>
+              <h3>Constructor de visualizaciones</h3>
+            </div>
+            <div class="controls-row">
+              <select id="chartField"></select>
+              <select id="chartCompare"></select>
+              <select id="chartType">
+                <option value="bar">Barras</option>
+                <option value="pie">Pastel</option>
+                <option value="doughnut">Dona</option>
+                <option value="line">Línea</option>
+                <option value="scatter">Dispersión</option>
+              </select>
+            </div>
+          </div>
+          <div class="suggestion-bar chart-suggestion">
+            <div>
+              <span>Campo sugerido</span>
+              <strong id="chartSuggestedField">-</strong>
+            </div>
+            <div>
+              <span>Tipo recomendado</span>
+              <strong id="chartSuggestedType">-</strong>
+            </div>
+            <p id="chartReason">Selecciona un campo para recibir una recomendación.</p>
+          </div>
+          <div class="chart-layout">
+            <div class="chart-wrap">
+              <canvas id="mainChart"></canvas>
+            </div>
+            <aside class="chart-note">
+              <img src="assets/kratos.png" alt="Personaje" />
+              <strong>Consejo visual</strong>
+              <p>Selecciona el campo y el tipo de gráfica según lo que quieras comparar.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section id="records" class="page-section">
+        <div class="panel-card">
+          <div class="section-heading">
+            <div>
+              <p class="micro">Registros del usuario</p>
+              <h3>Datos ingresados</h3>
+            </div>
+            <input id="recordSearch" type="search" placeholder="Buscar por juego, plataforma, género..." />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>Edad</th>
+                  <th>Inicio</th>
+                  <th>Favorito</th>
+                  <th>Plataforma</th>
+                  <th>Gasto</th>
+                  <th>Fecha</th>
+                </tr>
+              </thead>
+              <tbody id="recordsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="reports" class="page-section">
+        <div class="panel-card report-card">
+          <div class="section-heading">
+            <div>
+              <p class="micro">Reportes imprimibles</p>
+              <h3>Constructor de reportes</h3>
+            </div>
+            <button id="printReportButton" class="primary-btn compact">Imprimir reporte</button>
+          </div>
+
+          <div class="report-filters">
+            <label>Campo del reporte
+              <select id="reportField"></select>
+            </label>
+            <label>Valor o categoría
+              <select id="reportValue">
+                <option value="">Todos</option>
+              </select>
+            </label>
+            <label>Buscar dentro del reporte
+              <input id="reportSearch" type="search" placeholder="Juego, ciudad, plataforma..." />
+            </label>
+            <label>Valor mínimo
+              <input id="reportMinValue" type="number" placeholder="Opcional" />
+            </label>
+            <label>Valor máximo
+              <input id="reportMaxValue" type="number" placeholder="Opcional" />
+            </label>
+            <label>Ordenar por
+              <select id="reportSort">
+                <option value="fecha_registro">Fecha de registro</option>
+                <option value="edad_actual">Edad actual</option>
+                <option value="edad_inicio">Edad de inicio</option>
+                <option value="gasto_mensual">Gasto mensual</option>
+                <option value="plataforma_principal">Plataforma</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="reportPreview" class="report-preview"></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
